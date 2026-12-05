@@ -1,0 +1,124 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.sidebar {
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-subtle);
+  height: calc(100vh - var(--header-height));
+  position: fixed;
+  left: 0;
+  top: var(--header-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width var(--duration-fast) var(--ease-in-out);
+  z-index: var(--z-index-sticky);
+}
+
+.mobileDrawer {
+  background: var(--bg-elevated);
+}
+
+.toolbar {
+  padding: var(--spacing-2) var(--spacing-2);
+  display: flex;
+  justify-content: flex-end;
+  background: transparent;
+  min-height: 40px;
+  align-items: center;
+}
+
+.collapseBtn {
+  color: var(--text-tertiary) !important;
+  border-radius: var(--radius-lg) !important;
+  transition:
+    color var(--duration-fast) var(--ease-in-out),
+    background var(--duration-fast) var(--ease-in-out) !important;
+}
+
+.collapseBtn:hover {
+  color: var(--text-primary) !important;
+  background: var(--hover-bg) !important;
+}
+
+.menu {
+  border: none !important;
+  background: transparent !important;
+  padding: var(--spacing-1) var(--spacing-2) var(--spacing-4) !important;
+}
+
+.menu :global(.ant-menu-item),
+.menu :global(.ant-menu-submenu-title) {
+  border-radius: var(--radius-lg) !important;
+  margin: 2px 0 !important;
+  padding-inline: var(--spacing-3) !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  transition:
+    color var(--duration-fast) var(--ease-in-out),
+    background var(--duration-fast) var(--ease-in-out) !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+
+.menu :global(.ant-menu-item-selected) {
+  font-weight: var(--font-weight-semibold) !important;
+  background: color-mix(
+    in srgb,
+    var(--sidebar-accent, var(--primary-500)) 10%,
+    transparent
+  ) !important;
+  color: var(--text-primary) !important;
+}
+
+.menu :global(.ant-menu-item-selected::before) {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--sidebar-accent, var(--primary-500));
+}
+
+.menu :global(.ant-menu-item-selected::after) {
+  display: none !important;
+}
+
+[data-domain='learn'] {
+  --sidebar-accent: var(--sidebar-learn-accent);
+}
+
+[data-domain='build'] {
+  --sidebar-accent: var(--sidebar-build-accent);
+}
+
+[data-domain='operate'] {
+  --sidebar-accent: var(--sidebar-operate-accent);
+}
+
+.menu :global(.ant-menu-item:hover),
+.menu :global(.ant-menu-submenu-title:hover) {
+  color: var(--text-primary) !important;
+  background: var(--hover-bg) !important;
+}
+
+.menu :global(.ant-menu-submenu-selected > .ant-menu-submenu-title) {
+  color: var(--text-primary) !important;
+}
+
+.mobileOpenButton {
+  position: fixed !important;
+  left: var(--spacing-3);
+  top: calc(var(--header-height) + var(--spacing-3));
+  z-index: 998;
+  background: var(--bg-panel) !important;
+  box-shadow: var(--shadow-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
+
+.mobileOpenButton[data-domain='operate'] {
+  position: absolute !important;
+}

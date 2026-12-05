@@ -1,0 +1,95 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+.drag-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: grab;
+  user-select: none;
+  min-height: 44px;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  --tint: color-mix(in srgb, var(--drag-accent-color) 11%, transparent);
+  text-align: left;
+  touch-action: pan-y;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.drag-palette-item:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--tint);
+  border-color: var(--tint);
+}
+
+.drag-palette-item:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Dragging state */
+.drag-palette-item--dragging {
+  opacity: 0.6;
+  cursor: grabbing;
+  border-style: dashed;
+  border-color: var(--drag-accent-color, var(--color-primary));
+}
+
+/* Focus-visible (keyboard a11y) */
+.drag-palette-item:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+.drag-palette-item-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 17px;
+  font-weight: 600;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--tint);
+  color: color-mix(in srgb, var(--drag-accent-color) 80%, var(--text-primary));
+}
+
+.drag-palette-item-content {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.drag-palette-item-label {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drag-palette-item-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+  line-height: var(--line-height-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .drag-palette-item {
+    transition: none;
+  }
+}

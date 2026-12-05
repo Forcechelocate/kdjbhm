@@ -1,0 +1,5438 @@
+{
+  "components" : {
+    "responses" : {
+      "ApiAuthenticationProblem" : {
+        "content" : {
+          "application/problem+json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ApiProblem"
+            }
+          }
+        },
+        "description" : "Missing or invalid gateway service credential. Send the private credential in X-API-Key.",
+        "headers" : {
+          "WWW-Authenticate" : {
+            "description" : "ApiKey challenge for the X-API-Key service authentication scheme.",
+            "required" : true,
+            "schema" : {
+              "example" : "ApiKey realm=\"compileflow-workbench\"",
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "ApiProblem" : {
+        "content" : {
+          "application/problem+json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/ApiProblem"
+            }
+          }
+        },
+        "description" : "Application error. When present, the response body uses the shared Problem representation."
+      }
+    },
+    "schemas" : {
+      "AbortCanaryRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRevision" ],
+        "type" : "object"
+      },
+      "ActiveWorkSummary" : {
+        "properties" : {
+          "effects" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "empty" : {
+            "type" : "boolean"
+          },
+          "reviewRequiredEffects" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "runningEffects" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "timers" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "unknownEffects" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "waits" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "effects", "empty", "reviewRequiredEffects", "runningEffects", "timers", "unknownEffects", "waits" ],
+        "type" : "object"
+      },
+      "AdmissionOrigin" : {
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "selectionReason" : {
+            "type" : "string"
+          },
+          "target" : {
+            "type" : "string"
+          },
+          "targetingPolicy" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "alias", "revision", "selectionReason", "target", "targetingPolicy" ],
+        "type" : "object"
+      },
+      "ApiProblem" : {
+        "additionalProperties" : true,
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "instance" : {
+            "format" : "uri-reference",
+            "type" : "string"
+          },
+          "status" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "type" : {
+            "format" : "uri-reference",
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "instance", "status", "title", "type" ],
+        "type" : "object"
+      },
+      "AsyncInvocationAttemptListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AsyncInvocationAttemptResponse"
+            },
+            "type" : "array"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "nextAfterSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "data", "hasMore" ],
+        "type" : "object"
+      },
+      "AsyncInvocationAttemptResponse" : {
+        "properties" : {
+          "attemptId" : {
+            "type" : "string"
+          },
+          "attemptNumber" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "disposition" : {
+            "enum" : [ "succeeded", "retry_scheduled", "dead_lettered" ],
+            "type" : "string"
+          },
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "error" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "finishedAt" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "nextAttemptAt" : {
+            "type" : "string"
+          },
+          "outcome" : {
+            "enum" : [ "running", "succeeded", "failed", "lease_expired" ],
+            "type" : "string"
+          },
+          "redriveCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "sequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "startedAt" : {
+            "type" : "string"
+          },
+          "traceId" : {
+            "type" : "string"
+          },
+          "workerId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "attemptId", "attemptNumber", "invocationId", "outcome", "redriveCount", "sequence", "startedAt", "workerId" ],
+        "type" : "object"
+      },
+      "AsyncInvocationDeadLetterRequeueRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "invocations" : {
+            "description" : "Each invocationId must occur exactly once, regardless of expectedRedriveCount.",
+            "items" : {
+              "$ref" : "#/components/schemas/AsyncInvocationRequeueTarget"
+            },
+            "maxItems" : 500,
+            "minItems" : 1,
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        },
+        "required" : [ "invocations" ],
+        "type" : "object"
+      },
+      "AsyncInvocationDeadLetterRequeueResponse" : {
+        "properties" : {
+          "conflictedInvocationIds" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "requeuedInvocationIds" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "conflictedInvocationIds", "requeuedInvocationIds" ],
+        "type" : "object"
+      },
+      "AsyncInvocationHealthResponse" : {
+        "properties" : {
+          "checkedAt" : {
+            "type" : "string"
+          },
+          "concurrency" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "deadLetterCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "delayedQueuedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "dispatchedCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "expiredRunningCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "leaseDurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "localRunningCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "oldestReadyAgeMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "queuedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "readyQueuedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "runningCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "succeededCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "workerId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "checkedAt", "concurrency", "deadLetterCount", "delayedQueuedCount", "dispatchedCount", "expiredRunningCount", "leaseDurationMs", "localRunningCount", "oldestReadyAgeMs", "queuedCount", "readyQueuedCount", "runningCount", "status", "succeededCount", "workerId" ],
+        "type" : "object"
+      },
+      "AsyncInvocationListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/AsyncInvocationSummaryResponse"
+            },
+            "type" : "array"
+          },
+          "page" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "pageSize" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "data", "page", "pageSize", "total" ],
+        "type" : "object"
+      },
+      "AsyncInvocationRequeueRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRedriveCount" : {
+            "format" : "int32",
+            "maximum" : 2147483646,
+            "minimum" : 0,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "expectedRedriveCount" ],
+        "type" : "object"
+      },
+      "AsyncInvocationRequeueTarget" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRedriveCount" : {
+            "format" : "int32",
+            "maximum" : 2147483646,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "invocationId" : {
+            "maxLength" : 128,
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._:@-]*$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRedriveCount", "invocationId" ],
+        "type" : "object"
+      },
+      "AsyncInvocationResponse" : {
+        "properties" : {
+          "completedAt" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "currentAttemptCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "error" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "leaseUntil" : {
+            "type" : "string"
+          },
+          "maxAttempts" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "nextAttemptAt" : {
+            "type" : "string"
+          },
+          "payloadErrors" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "redriveCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "response" : {
+            "$ref" : "#/components/schemas/ProcessExecutionResponse"
+          },
+          "retryDelayMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingResponse"
+          },
+          "startedAt" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "queued", "running", "succeeded", "dead_letter" ],
+            "type" : "string"
+          },
+          "totalAttemptCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "traceId" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "currentAttemptCount", "invocationId", "maxAttempts", "processCode", "redriveCount", "retryDelayMs", "status", "totalAttemptCount", "updatedAt" ],
+        "type" : "object"
+      },
+      "AsyncInvocationSubmitRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "invocationId" : {
+            "type" : [ "string", "null" ]
+          },
+          "maxAttempts" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "params" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          },
+          "retryDelayMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingRequest"
+          }
+        },
+        "required" : [ "routing" ],
+        "type" : "object"
+      },
+      "AsyncInvocationSummaryResponse" : {
+        "properties" : {
+          "completedAt" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "currentAttemptCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "error" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "leaseUntil" : {
+            "type" : "string"
+          },
+          "maxAttempts" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "nextAttemptAt" : {
+            "type" : "string"
+          },
+          "payloadErrors" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "redriveCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "retryDelayMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingResponse"
+          },
+          "startedAt" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "queued", "running", "succeeded", "dead_letter" ],
+            "type" : "string"
+          },
+          "totalAttemptCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "traceId" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "currentAttemptCount", "invocationId", "maxAttempts", "processCode", "redriveCount", "retryDelayMs", "status", "totalAttemptCount", "updatedAt" ],
+        "type" : "object"
+      },
+      "CanaryHealthEvaluationResponse" : {
+        "properties" : {
+          "baseline" : {
+            "$ref" : "#/components/schemas/CanaryVersionStatsResponse"
+          },
+          "canary" : {
+            "$ref" : "#/components/schemas/CanaryVersionStatsResponse"
+          },
+          "decision" : {
+            "type" : "string"
+          },
+          "deployment" : {
+            "$ref" : "#/components/schemas/DeploymentResponse"
+          },
+          "metricsScope" : {
+            "type" : "string"
+          },
+          "metricsSource" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "thresholds" : {
+            "$ref" : "#/components/schemas/CanaryHealthThresholdsResponse"
+          }
+        },
+        "required" : [ "baseline", "canary", "decision", "deployment", "metricsScope", "metricsSource", "reason", "thresholds" ],
+        "type" : "object"
+      },
+      "CanaryHealthThresholdsResponse" : {
+        "properties" : {
+          "lookbackMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "maxCanaryErrorRate" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "maxCanaryP95Ms" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "minCanarySamples" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "lookbackMs", "maxCanaryErrorRate", "maxCanaryP95Ms", "minCanarySamples" ],
+        "type" : "object"
+      },
+      "CanaryVersionStatsResponse" : {
+        "properties" : {
+          "errorRate" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "failures" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "p95DurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "samples" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "errorRate", "failures", "p95DurationMs", "samples", "version" ],
+        "type" : "object"
+      },
+      "Capabilities" : {
+        "properties" : {
+          "admissionEnabled" : {
+            "type" : "boolean"
+          },
+          "environment" : {
+            "enum" : [ "PRODUCTION", "PREVIEW" ],
+            "type" : "string"
+          },
+          "operatorEnabled" : {
+            "type" : "boolean"
+          },
+          "previewEnabled" : {
+            "type" : "boolean"
+          },
+          "resultsEnabled" : {
+            "type" : "boolean"
+          },
+          "routeCompletion" : {
+            "enum" : [ "AUTHORITY_VISIBLE", "LOCAL_EXECUTABLE" ],
+            "type" : "string"
+          },
+          "target" : {
+            "enum" : [ "PROCESS", "DURABLE" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "admissionEnabled", "environment", "operatorEnabled", "previewEnabled", "resultsEnabled", "routeCompletion", "target" ],
+        "type" : "object"
+      },
+      "Control" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "auditContextId" : {
+            "type" : "string"
+          },
+          "expectedControlRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "reason" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedControlRevision", "reason" ],
+        "type" : "object"
+      },
+      "CreateDeploymentRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "alias" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "canaryWeightBps" : {
+            "format" : "int32",
+            "maximum" : 9999,
+            "minimum" : 1,
+            "type" : "integer"
+          },
+          "expectedRouteRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "strategy" : {
+            "type" : "string"
+          },
+          "targetingParameters" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "targetingPolicy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "alias", "expectedRouteRevision", "processCode", "version" ],
+        "type" : "object"
+      },
+      "CreateProcessRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "code" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "name" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "type" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "xml" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "name", "type" ],
+        "type" : "object"
+      },
+      "DeploymentControlHealthResponse" : {
+        "properties" : {
+          "checkedAt" : {
+            "type" : "string"
+          },
+          "dispatcherRunning" : {
+            "type" : "boolean"
+          },
+          "expiredClaimCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "failedCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "outboxStateAvailable" : {
+            "type" : "boolean"
+          },
+          "pendingCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "processingCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "status" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "checkedAt", "dispatcherRunning", "expiredClaimCount", "failedCount", "outboxStateAvailable", "pendingCount", "processingCount", "status" ],
+        "type" : "object"
+      },
+      "DeploymentEventListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentEventView"
+            },
+            "type" : "array"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "nextAfterSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "data", "hasMore", "nextAfterSequence" ],
+        "type" : "object"
+      },
+      "DeploymentEventView" : {
+        "properties" : {
+          "actor" : {
+            "type" : "string"
+          },
+          "fromPhase" : {
+            "type" : [ "string", "null" ]
+          },
+          "id" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : [ "string", "null" ]
+          },
+          "sequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "targetWeightBps" : {
+            "format" : "int32",
+            "maximum" : 10000,
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "timestamp" : {
+            "type" : "string"
+          },
+          "toPhase" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "actor", "fromPhase", "id", "reason", "sequence", "targetWeightBps", "timestamp", "toPhase", "type" ],
+        "type" : "object"
+      },
+      "DeploymentListResponse" : {
+        "properties" : {
+          "deployments" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentResponse"
+            },
+            "type" : "array"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "deployments", "hasMore", "nextCursor" ],
+        "type" : "object"
+      },
+      "DeploymentResponse" : {
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "baseRouteRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "baselineVersion" : {
+            "type" : "string"
+          },
+          "canaryWeightBps" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "deployedAt" : {
+            "type" : "string"
+          },
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "operation" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "routeRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "strategy" : {
+            "type" : "string"
+          },
+          "targetingParameters" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "targetingPolicy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alias", "baseRouteRevision", "createdAt", "createdBy", "id", "operation", "processCode", "revision", "routeRevision", "status", "strategy" ],
+        "type" : "object"
+      },
+      "DeploymentRouteResponse" : {
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "candidateVersion" : {
+            "type" : "string"
+          },
+          "candidateWeightBps" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "stableVersion" : {
+            "type" : "string"
+          },
+          "targetingParameters" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          },
+          "targetingPolicy" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "updatedBy" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alias", "processCode", "revision", "updatedAt", "updatedBy" ],
+        "type" : "object"
+      },
+      "DeploymentRuntimeAliasResponse" : {
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "desiredDeleted" : {
+            "type" : "boolean"
+          },
+          "desiredRevision" : {
+            "maxLength" : 20,
+            "pattern" : "^(?:0|-?[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "failureReason" : {
+            "type" : "string"
+          },
+          "localReadyDeleted" : {
+            "type" : "boolean"
+          },
+          "localReadyRevision" : {
+            "maxLength" : 20,
+            "pattern" : "^(?:0|-?[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "state" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alias", "code", "desiredDeleted", "desiredRevision", "localReadyDeleted", "localReadyRevision", "namespace", "state" ],
+        "type" : "object"
+      },
+      "DeploymentRuntimeBackedOffVersionResponse" : {
+        "properties" : {
+          "blockedUntil" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "remainingMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "blockedUntil", "code", "id", "namespace", "reason", "remainingMs", "version" ],
+        "type" : "object"
+      },
+      "DeploymentRuntimeDeployedProcessResponse" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "versions" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "code", "namespace", "versions" ],
+        "type" : "object"
+      },
+      "DeploymentRuntimeDiagnosticsResponse" : {
+        "properties" : {
+          "aliases" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeAliasResponse"
+            },
+            "type" : "array"
+          },
+          "available" : {
+            "type" : "boolean"
+          },
+          "backedOffVersions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeBackedOffVersionResponse"
+            },
+            "type" : "array"
+          },
+          "demandedVersions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeVersionResponse"
+            },
+            "type" : "array"
+          },
+          "deployedVersions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeDeployedProcessResponse"
+            },
+            "type" : "array"
+          },
+          "desiredAliasCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "failedAliasCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "failureBackoffMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "inflightAvailablePermits" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "inflightCapacity" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "inflightCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "inflightVersions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeVersionResponse"
+            },
+            "type" : "array"
+          },
+          "localReadyAliasCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "pendingAliasCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "pendingReleaseVersions" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DeploymentRuntimeVersionResponse"
+            },
+            "type" : "array"
+          },
+          "retainedRuntimeCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "started" : {
+            "type" : "boolean"
+          },
+          "timestamp" : {
+            "type" : "string"
+          },
+          "topology" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "available", "started", "timestamp" ],
+        "type" : "object"
+      },
+      "DeploymentRuntimeVersionResponse" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "id", "namespace", "version" ],
+        "type" : "object"
+      },
+      "DuplicateProcessRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "newCode" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "newName" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "newCode", "newName" ],
+        "type" : "object"
+      },
+      "DurableActiveEffect" : {
+        "properties" : {
+          "dispatchAttempts" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "effectId" : {
+            "type" : "string"
+          },
+          "elementId" : {
+            "type" : "string"
+          },
+          "frontierId" : {
+            "type" : "string"
+          },
+          "nextAttemptAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "occurrenceSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "readinessCode" : {
+            "enum" : [ "PROCESS_RUNTIME_NOT_READY", "ACTION_NOT_READY", "RECONCILE_ACTION_NOT_READY" ],
+            "type" : "string"
+          },
+          "reconcileAttempts" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "reviewReason" : {
+            "type" : "string"
+          },
+          "reviewRequiredAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "reviewRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "PENDING", "RUNNING", "UNKNOWN", "COMPLETED", "CANCELLED" ],
+            "type" : "string"
+          },
+          "unknownSince" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        },
+        "required" : [ "dispatchAttempts", "effectId", "elementId", "frontierId", "occurrenceSequence", "reconcileAttempts", "reviewRevision", "status" ],
+        "type" : "object"
+      },
+      "DurableActiveTimer" : {
+        "properties" : {
+          "createdAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "dueAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "elementId" : {
+            "type" : "string"
+          },
+          "frontierId" : {
+            "type" : "string"
+          },
+          "occurrenceSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "dueAt", "elementId", "frontierId", "occurrenceSequence" ],
+        "type" : "object"
+      },
+      "DurableActiveWait" : {
+        "properties" : {
+          "createdAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "dueAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "elementId" : {
+            "type" : "string"
+          },
+          "event" : {
+            "type" : "string"
+          },
+          "frontierId" : {
+            "type" : "string"
+          },
+          "occurrenceSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "elementId", "frontierId", "occurrenceSequence" ],
+        "type" : "object"
+      },
+      "DurableActiveWorkResponse" : {
+        "oneOf" : [ {
+          "not" : {
+            "anyOf" : [ {
+              "required" : [ "timer" ]
+            }, {
+              "required" : [ "effect" ]
+            } ]
+          },
+          "properties" : {
+            "kind" : {
+              "enum" : [ "WAIT" ],
+              "type" : "string"
+            },
+            "waitOccurrence" : {
+              "$ref" : "#/components/schemas/DurableActiveWait"
+            }
+          },
+          "required" : [ "kind", "waitOccurrence" ],
+          "type" : "object"
+        }, {
+          "not" : {
+            "anyOf" : [ {
+              "required" : [ "waitOccurrence" ]
+            }, {
+              "required" : [ "effect" ]
+            } ]
+          },
+          "properties" : {
+            "kind" : {
+              "enum" : [ "TIMER" ],
+              "type" : "string"
+            },
+            "timer" : {
+              "$ref" : "#/components/schemas/DurableActiveTimer"
+            }
+          },
+          "required" : [ "kind", "timer" ],
+          "type" : "object"
+        }, {
+          "not" : {
+            "anyOf" : [ {
+              "required" : [ "waitOccurrence" ]
+            }, {
+              "required" : [ "timer" ]
+            } ]
+          },
+          "properties" : {
+            "effect" : {
+              "$ref" : "#/components/schemas/DurableActiveEffect"
+            },
+            "kind" : {
+              "enum" : [ "EFFECT" ],
+              "type" : "string"
+            }
+          },
+          "required" : [ "effect", "kind" ],
+          "type" : "object"
+        } ],
+        "type" : "object"
+      },
+      "DurableOutboxResponse" : {
+        "properties" : {
+          "attemptCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "availableAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "completedAt" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
+          },
+          "createdAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "eventId" : {
+            "type" : "string"
+          },
+          "eventType" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "occurrenceId" : {
+            "type" : [ "string", "null" ]
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "processVersion" : {
+            "oneOf" : [ {
+              "$ref" : "#/components/schemas/Version"
+            }, {
+              "type" : "null"
+            } ]
+          },
+          "revision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "runId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "PENDING", "DELIVERING", "DELIVERED", "ABANDONED" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "attemptCount", "availableAt", "completedAt", "createdAt", "eventId", "eventType", "namespace", "occurrenceId", "processCode", "processVersion", "revision", "runId", "status" ],
+        "type" : "object"
+      },
+      "DurablePageResponseDurableActiveWorkResponse" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DurableActiveWorkResponse"
+            },
+            "type" : "array"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "items", "nextCursor" ],
+        "type" : "object"
+      },
+      "DurablePageResponseDurableOutboxResponse" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DurableOutboxResponse"
+            },
+            "type" : "array"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "items", "nextCursor" ],
+        "type" : "object"
+      },
+      "DurablePageResponseDurableRunResponse" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DurableRunResponse"
+            },
+            "type" : "array"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "items", "nextCursor" ],
+        "type" : "object"
+      },
+      "DurableRunControl" : {
+        "properties" : {
+          "revision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "state" : {
+            "enum" : [ "ACTIVE", "PAUSE_REQUESTED", "PAUSED" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "revision", "state" ],
+        "type" : "object"
+      },
+      "DurableRunDefinitionResponse" : {
+        "properties" : {
+          "aliasOrigin" : {
+            "$ref" : "#/components/schemas/AdmissionOrigin"
+          },
+          "definitionDigest" : {
+            "type" : "string"
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "runId" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : [ "string", "null" ]
+          },
+          "xml" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "definitionDigest", "modelType", "namespace", "processCode", "runId", "version", "xml" ],
+        "type" : "object"
+      },
+      "DurableRunResponse" : {
+        "properties" : {
+          "activeWork" : {
+            "$ref" : "#/components/schemas/ActiveWorkSummary"
+          },
+          "availableAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "completedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "control" : {
+            "$ref" : "#/components/schemas/DurableRunControl"
+          },
+          "createdAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "retry" : {
+            "$ref" : "#/components/schemas/ProcessRunRetryState"
+          },
+          "runId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "RUNNABLE", "RUNNING", "WAITING", "SUCCEEDED", "FAILED", "CANCELLED" ],
+            "type" : "string"
+          },
+          "termination" : {
+            "$ref" : "#/components/schemas/ProcessRunTermination"
+          },
+          "updatedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "activeWork", "availableAt", "control", "createdAt", "namespace", "processCode", "runId", "status", "updatedAt" ],
+        "type" : "object"
+      },
+      "DurableRunResultResponse" : {
+        "properties" : {
+          "errorCode" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          },
+          "outcome" : {
+            "enum" : [ "NOT_COMPLETED", "SUCCEEDED", "FAILED", "CANCELLED" ],
+            "type" : "string"
+          },
+          "output" : {
+            "additionalProperties" : { },
+            "type" : "object"
+          },
+          "runId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "outcome", "runId" ],
+        "type" : "object"
+      },
+      "DurableTimelineEvent" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "recordedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "sequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "recordedAt", "sequence" ],
+        "type" : "object"
+      },
+      "DurableTimelineResponse" : {
+        "properties" : {
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/DurableTimelineEvent"
+            },
+            "type" : "array"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          },
+          "runId" : {
+            "type" : "string"
+          },
+          "snapshotSequence" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "items", "nextCursor", "runId", "snapshotSequence" ],
+        "type" : "object"
+      },
+      "Effect" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "auditContextId" : {
+            "type" : "string"
+          },
+          "decision" : {
+            "enum" : [ "CONFIRM_SUCCEEDED", "CONFIRM_NOT_EXECUTED_RETRY", "FAIL_RUN" ],
+            "type" : "string"
+          },
+          "expectedReviewRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "reason" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "result" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          }
+        },
+        "required" : [ "decision", "expectedReviewRevision", "reason" ],
+        "type" : "object"
+      },
+      "ErrorSummaryResponse" : {
+        "properties" : {
+          "count" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "effectiveVersion" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          },
+          "lastOccurred" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "requestedVersion" : {
+            "type" : "string"
+          },
+          "routeAlias" : {
+            "type" : "string"
+          },
+          "routeRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "routingSource" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "count", "errorCode", "errorMessage", "lastOccurred", "processCode" ],
+        "type" : "object"
+      },
+      "EvaluateCanaryRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "lookbackMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "maxCanaryErrorRate" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "maxCanaryP95Ms" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "minCanarySamples" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
+      "ExampleResponse" : {
+        "properties" : {
+          "bpmFile" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "difficulty" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "documentation" : {
+            "type" : "string"
+          },
+          "duration" : {
+            "type" : "string"
+          },
+          "explanation" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "keyConcepts" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "level" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "nextSteps" : {
+            "type" : "string"
+          },
+          "overview" : {
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "whatYouWillLearn" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "category", "code", "description", "difficulty", "documentation", "duration", "explanation", "id", "keyConcepts", "level", "modelType", "name", "nextSteps", "overview", "tags", "whatYouWillLearn" ],
+        "type" : "object"
+      },
+      "ExecutionLogExportRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "effectiveVersion" : {
+            "type" : "string"
+          },
+          "endTime" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "keyword" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "requestedVersion" : {
+            "type" : "string"
+          },
+          "routeAlias" : {
+            "type" : "string"
+          },
+          "routeRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "routingSource" : {
+            "type" : "string"
+          },
+          "startTime" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "traceId" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "ExecutionLogListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ExecutionLogResponse"
+            },
+            "type" : "array"
+          },
+          "page" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "pageSize" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "data", "page", "pageSize", "total" ],
+        "type" : "object"
+      },
+      "ExecutionLogResponse" : {
+        "properties" : {
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "effectiveVersion" : {
+            "type" : "string"
+          },
+          "endTime" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "errorMessage" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "requestedVersion" : {
+            "type" : "string"
+          },
+          "routeAlias" : {
+            "type" : "string"
+          },
+          "routeRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "routingSource" : {
+            "type" : "string"
+          },
+          "startTime" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "traceId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "durationMs", "endTime", "id", "invocationId", "namespace", "processCode", "startTime", "status", "traceId" ],
+        "type" : "object"
+      },
+      "ExecutionRoutingRequest" : {
+        "additionalProperties" : false,
+        "description" : "Exactly one nonblank version or alias. routingKey and nonempty attributes require alias.",
+        "oneOf" : [ {
+          "properties" : {
+            "alias" : {
+              "pattern" : "^[\\x00-\\x20]*$",
+              "type" : [ "string", "null" ]
+            },
+            "attributes" : {
+              "maxProperties" : 0,
+              "type" : [ "object", "null" ]
+            },
+            "routingKey" : {
+              "maxLength" : 0,
+              "type" : [ "string", "null" ]
+            },
+            "version" : {
+              "pattern" : "[^\\x00-\\x20]",
+              "type" : "string"
+            }
+          },
+          "required" : [ "version" ]
+        }, {
+          "properties" : {
+            "alias" : {
+              "pattern" : "[^\\x00-\\x20]",
+              "type" : "string"
+            },
+            "version" : {
+              "pattern" : "^[\\x00-\\x20]*$",
+              "type" : [ "string", "null" ]
+            }
+          },
+          "required" : [ "alias" ]
+        } ],
+        "properties" : {
+          "alias" : {
+            "type" : [ "string", "null" ]
+          },
+          "attributes" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : [ "object", "null" ]
+          },
+          "routingKey" : {
+            "type" : [ "string", "null" ]
+          },
+          "version" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "type" : "object"
+      },
+      "ExecutionRoutingResponse" : {
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "effectiveVersion" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "requestedAlias" : {
+            "type" : "string"
+          },
+          "requestedVersion" : {
+            "type" : "string"
+          },
+          "routeRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "target" : {
+            "enum" : [ "STABLE", "CANDIDATE" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "namespace" ],
+        "type" : "object"
+      },
+      "ExecutionTrendResponse" : {
+        "properties" : {
+          "executions" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "failed" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "success" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "time" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "executions", "failed", "success", "time" ],
+        "type" : "object"
+      },
+      "MonitoringMetricsResponse" : {
+        "properties" : {
+          "averageDurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "failedExecutions" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "processesWithAliases" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "scope" : {
+            "type" : "string"
+          },
+          "successExecutions" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "timeRange" : {
+            "type" : "string"
+          },
+          "timestamp" : {
+            "type" : "string"
+          },
+          "totalExecutions" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "windowEnd" : {
+            "type" : "string"
+          },
+          "windowStart" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "averageDurationMs", "failedExecutions", "processesWithAliases", "scope", "successExecutions", "timeRange", "timestamp", "totalExecutions", "windowEnd", "windowStart" ],
+        "type" : "object"
+      },
+      "Outbox" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "auditContextId" : {
+            "type" : "string"
+          },
+          "decision" : {
+            "enum" : [ "RETRY", "ABANDON" ],
+            "type" : "string"
+          },
+          "expectedRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          },
+          "reason" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "decision", "expectedRevision", "reason" ],
+        "type" : "object"
+      },
+      "PreflightItemResponse" : {
+        "properties" : {
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "PASS", "FAIL", "TIMEOUT" ],
+            "type" : "string"
+          },
+          "type" : {
+            "enum" : [ "LINT", "RUNTIME_CHECK" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "durationMs", "status", "type" ],
+        "type" : "object"
+      },
+      "PreflightReportResponse" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/PreflightItemResponse"
+            },
+            "type" : "array"
+          },
+          "overallStatus" : {
+            "enum" : [ "PASS", "FAIL" ],
+            "type" : "string"
+          },
+          "totalDurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "code", "items", "overallStatus", "totalDurationMs" ],
+        "type" : "object"
+      },
+      "Preview" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "code" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "params" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          },
+          "runId" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "xml" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "modelType", "runId", "xml" ],
+        "type" : "object"
+      },
+      "PreviewExecutionRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "code" : {
+            "maxLength" : 128,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "type" : "string"
+          },
+          "invocationId" : {
+            "maxLength" : 128,
+            "minLength" : 0,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._:@-]*$",
+            "type" : [ "string", "null" ]
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "params" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          },
+          "xml" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "modelType", "xml" ],
+        "type" : "object"
+      },
+      "ProcessDefinitionResponse" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "type" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string"
+          },
+          "xml" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "createdAt", "createdBy", "name", "revision", "tags", "type", "updatedAt", "xml" ],
+        "type" : "object"
+      },
+      "ProcessExecutionRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "invocationId" : {
+            "type" : [ "string", "null" ]
+          },
+          "params" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingRequest"
+          }
+        },
+        "required" : [ "routing" ],
+        "type" : "object"
+      },
+      "ProcessExecutionResponse" : {
+        "properties" : {
+          "durationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "error" : {
+            "type" : "string"
+          },
+          "errorCode" : {
+            "type" : "string"
+          },
+          "invocationId" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "reachedTrigger" : {
+            "$ref" : "#/components/schemas/ReachedTriggerResponse"
+          },
+          "result" : {
+            "additionalProperties" : { },
+            "type" : "object"
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingResponse"
+          },
+          "success" : {
+            "type" : "boolean"
+          },
+          "traceId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "durationMs", "invocationId", "message", "processCode", "routing", "success", "traceId" ],
+        "type" : "object"
+      },
+      "ProcessListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ProcessSummaryResponse"
+            },
+            "type" : "array"
+          },
+          "page" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "pageSize" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "data", "page", "pageSize", "total" ],
+        "type" : "object"
+      },
+      "ProcessPreflightRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "code" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "xml" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "modelType", "xml" ],
+        "type" : "object"
+      },
+      "ProcessRunRetryState" : {
+        "properties" : {
+          "code" : {
+            "enum" : [ "TURN_EXECUTION_FAULT", "CONTINUATION_INVALID", "OCCURRENCE_RESULT_INVALID", "PUBLICATION_SEAL_UNSUPPORTED", "PUBLICATION_CLOSED" ],
+            "type" : "string"
+          },
+          "consecutiveTurnFaults" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "observedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "consecutiveTurnFaults", "observedAt" ],
+        "type" : "object"
+      },
+      "ProcessRunTermination" : {
+        "properties" : {
+          "drainDeadline" : {
+            "format" : "date-time",
+            "type" : [ "string", "null" ]
+          },
+          "failureCode" : {
+            "type" : [ "string", "null" ]
+          },
+          "failureMessage" : {
+            "type" : [ "string", "null" ]
+          },
+          "intentId" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "kind" : {
+            "enum" : [ "CANCELLED", "FAILED" ],
+            "type" : "string"
+          },
+          "origin" : {
+            "type" : "string"
+          },
+          "policy" : {
+            "$ref" : "#/components/schemas/ProcessStopPolicy"
+          },
+          "requestedAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "unresolvedAtSeal" : {
+            "items" : {
+              "format" : "uuid",
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "drainDeadline", "failureCode", "failureMessage", "intentId", "kind", "origin", "policy", "requestedAt", "unresolvedAtSeal" ],
+        "type" : "object"
+      },
+      "ProcessStopPolicy" : {
+        "properties" : {
+          "authorizationRef" : {
+            "type" : "string"
+          },
+          "drainDuration" : {
+            "format" : "duration",
+            "type" : [ "string", "null" ]
+          },
+          "mode" : {
+            "enum" : [ "WAIT_CONFIRMED", "BOUNDED_DRAIN" ],
+            "type" : "string"
+          }
+        },
+        "required" : [ "authorizationRef", "drainDuration", "mode" ],
+        "type" : "object"
+      },
+      "ProcessSummaryResponse" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "createdBy" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "revision" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "type" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "createdAt", "createdBy", "name", "revision", "tags", "type", "updatedAt" ],
+        "type" : "object"
+      },
+      "ProcessVersionListResponse" : {
+        "properties" : {
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ProcessVersionResponse"
+            },
+            "type" : "array"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "data", "hasMore", "nextCursor" ],
+        "type" : "object"
+      },
+      "ProcessVersionResponse" : {
+        "properties" : {
+          "changelog" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string"
+          },
+          "modelType" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "publishedBy" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "createdAt", "modelType", "processCode", "publishedBy", "version" ],
+        "type" : "object"
+      },
+      "PromoteCanaryRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRevision" ],
+        "type" : "object"
+      },
+      "PublishProcessRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "changelog" : {
+            "type" : "string"
+          },
+          "expectedRevision" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRevision" ],
+        "type" : "object"
+      },
+      "PublishedProcessListResponse" : {
+        "properties" : {
+          "codes" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "nextCursor" : {
+            "type" : [ "string", "null" ]
+          }
+        },
+        "required" : [ "codes", "hasMore", "nextCursor" ],
+        "type" : "object"
+      },
+      "PurgeExecutionLogsRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "before" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "before" ],
+        "type" : "object"
+      },
+      "PurgeExecutionLogsResponse" : {
+        "properties" : {
+          "deletedCount" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "purgedAt" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "deletedCount", "hasMore", "purgedAt" ],
+        "type" : "object"
+      },
+      "ReachedTriggerResponse" : {
+        "properties" : {
+          "event" : {
+            "type" : "string"
+          },
+          "nodeId" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "nodeId" ],
+        "type" : "object"
+      },
+      "RequeueDeploymentDeadLettersResponse" : {
+        "properties" : {
+          "health" : {
+            "$ref" : "#/components/schemas/DeploymentControlHealthResponse"
+          },
+          "requeued" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "requeuedAt" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "health", "requeued", "requeuedAt" ],
+        "type" : "object"
+      },
+      "RetireDeploymentAliasRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "expectedRouteRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "reason" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "alias", "expectedRouteRevision", "processCode" ],
+        "type" : "object"
+      },
+      "RollbackDeploymentRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRouteRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRouteRevision" ],
+        "type" : "object"
+      },
+      "Start" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "params" : {
+            "additionalProperties" : { },
+            "type" : [ "object", "null" ]
+          },
+          "processCode" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "routing" : {
+            "$ref" : "#/components/schemas/ExecutionRoutingRequest"
+          },
+          "runId" : {
+            "minLength" : 1,
+            "type" : "string"
+          }
+        },
+        "required" : [ "processCode", "routing", "runId" ],
+        "type" : "object"
+      },
+      "TopProcessStatsResponse" : {
+        "properties" : {
+          "averageDurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "executionCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "successRate" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "averageDurationMs", "executionCount", "processCode", "successRate" ],
+        "type" : "object"
+      },
+      "UpdateCanaryRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "expectedRevision" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          },
+          "weightBps" : {
+            "format" : "int32",
+            "maximum" : 9999,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        },
+        "required" : [ "expectedRevision", "weightBps" ],
+        "type" : "object"
+      },
+      "UpdateProcessRequest" : {
+        "additionalProperties" : false,
+        "properties" : {
+          "description" : {
+            "type" : "string"
+          },
+          "expectedRevision" : {
+            "format" : "uuid",
+            "type" : "string"
+          },
+          "name" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "tags" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "xml" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "expectedRevision", "name", "tags", "xml" ],
+        "type" : "object"
+      },
+      "Version" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "version" : {
+            "type" : "string"
+          }
+        },
+        "required" : [ "code", "namespace", "version" ],
+        "type" : "object"
+      },
+      "VersionDistributionResponse" : {
+        "properties" : {
+          "averageDurationMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "effectiveVersion" : {
+            "type" : "string"
+          },
+          "executions" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "failed" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "namespace" : {
+            "type" : "string"
+          },
+          "processCode" : {
+            "type" : "string"
+          },
+          "routeAlias" : {
+            "type" : "string"
+          },
+          "routingSource" : {
+            "type" : "string"
+          },
+          "success" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "successRate" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        },
+        "required" : [ "averageDurationMs", "effectiveVersion", "executions", "failed", "namespace", "processCode", "routeAlias", "routingSource", "success", "successRate" ],
+        "type" : "object"
+      }
+    },
+    "securitySchemes" : {
+      "ApiKeyAuth" : {
+        "in" : "header",
+        "name" : "X-API-Key",
+        "type" : "apiKey"
+      }
+    }
+  },
+  "info" : {
+    "license" : {
+      "name" : "Apache License 2.0",
+      "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "title" : "CompileFlow Workbench Server API",
+    "version" : "2.0.0"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/api/async-invocations" : {
+      "get" : {
+        "operationId" : "listAsyncInvocations",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "enum" : [ "queued", "running", "succeeded", "dead_letter" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "processCode",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 128,
+            "minLength" : 1,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/async-invocations/requeue-dead-letters" : {
+      "post" : {
+        "operationId" : "requeueAsyncInvocationDeadLetters",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AsyncInvocationDeadLetterRequeueRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationDeadLetterRequeueResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/async-invocations/{invocationId}" : {
+      "get" : {
+        "operationId" : "getAsyncInvocation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "invocationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/async-invocations/{invocationId}/attempts" : {
+      "get" : {
+        "operationId" : "listAsyncInvocationAttempts",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "invocationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "afterSequence",
+          "required" : false,
+          "schema" : {
+            "default" : "0",
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationAttemptListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/async-invocations/{invocationId}/requeue" : {
+      "post" : {
+        "operationId" : "requeueAsyncInvocation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "invocationId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AsyncInvocationRequeueRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/deployment-control/dead-letters/requeue" : {
+      "post" : {
+        "operationId" : "requeueDeploymentDeadLetters",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RequeueDeploymentDeadLettersResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-control-controller" ]
+      }
+    },
+    "/api/deployment-control/health" : {
+      "get" : {
+        "operationId" : "getDeploymentControlHealth",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentControlHealthResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-control-controller" ]
+      }
+    },
+    "/api/deployment-routes" : {
+      "get" : {
+        "operationId" : "getDeploymentRoute",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "processCode",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "alias",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentRouteResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-route-controller" ]
+      }
+    },
+    "/api/deployments" : {
+      "get" : {
+        "operationId" : "listDeployments",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "processCode",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 128,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 128,
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "alias",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 64,
+            "pattern" : "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "enum" : [ "in_progress", "completed", "aborted" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 1024,
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      },
+      "post" : {
+        "operationId" : "createDeployment",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateDeploymentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/retire" : {
+      "post" : {
+        "operationId" : "retireDeploymentAlias",
+        "parameters" : [ {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RetireDeploymentAliasRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}" : {
+      "get" : {
+        "operationId" : "getDeployment",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/abort" : {
+      "post" : {
+        "operationId" : "abortCanary",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AbortCanaryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/canary" : {
+      "put" : {
+        "operationId" : "updateCanary",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateCanaryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/canary/evaluate" : {
+      "post" : {
+        "operationId" : "evaluateCanary",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EvaluateCanaryRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CanaryHealthEvaluationResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/events" : {
+      "get" : {
+        "operationId" : "getDeploymentEvents",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "afterSequence",
+          "required" : false,
+          "schema" : {
+            "default" : "0",
+            "maxLength" : 19,
+            "pattern" : "^(?:0|[1-9][0-9]{0,18})$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentEventListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/promote" : {
+      "post" : {
+        "operationId" : "promoteCanary",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PromoteCanaryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/deployments/{id}/rollback" : {
+      "post" : {
+        "operationId" : "rollbackDeployment",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RollbackDeploymentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-controller" ]
+      }
+    },
+    "/api/durable/outbox" : {
+      "get" : {
+        "operationId" : "listDurableOutbox",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "code",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "statuses",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "enum" : [ "PENDING", "DELIVERING", "DELIVERED", "ABANDONED" ],
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 200,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurablePageResponseDurableOutboxResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/preview-runs" : {
+      "post" : {
+        "operationId" : "startDurablePreviewRun",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Preview"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "Accepted"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs" : {
+      "get" : {
+        "operationId" : "listDurableRuns",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "code",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "statuses",
+          "required" : false,
+          "schema" : {
+            "items" : {
+              "enum" : [ "RUNNABLE", "RUNNING", "WAITING", "SUCCEEDED", "FAILED", "CANCELLED" ],
+              "type" : "string"
+            },
+            "type" : "array",
+            "uniqueItems" : true
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 200,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurablePageResponseDurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      },
+      "post" : {
+        "operationId" : "startDurableRun",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Start"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "Accepted"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}" : {
+      "get" : {
+        "operationId" : "getDurableRun",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/active-work" : {
+      "get" : {
+        "operationId" : "listDurableActiveWork",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 50,
+            "format" : "int32",
+            "maximum" : 200,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurablePageResponseDurableActiveWorkResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/cancel" : {
+      "post" : {
+        "operationId" : "cancelDurableRun",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/definition" : {
+      "get" : {
+        "operationId" : "getDurableRunDefinition",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunDefinitionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/effects/{effectId}/resolve" : {
+      "post" : {
+        "operationId" : "resolveDurableEffect",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "effectId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Effect"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/outbox/{eventId}/resolve" : {
+      "post" : {
+        "operationId" : "resolveDurableOutbox",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "path",
+          "name" : "eventId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Outbox"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableOutboxResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/pause" : {
+      "post" : {
+        "operationId" : "pauseDurableRun",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Control"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/result" : {
+      "get" : {
+        "operationId" : "getDurableRunResult",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResultResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/resume" : {
+      "post" : {
+        "operationId" : "resumeDurableRun",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/Control"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableRunResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/durable/runs/{runId}/timeline" : {
+      "get" : {
+        "operationId" : "listDurableRunTimeline",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "runId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 50,
+            "format" : "int32",
+            "maximum" : 200,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DurableTimelineResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "durable-run-controller" ]
+      }
+    },
+    "/api/examples" : {
+      "get" : {
+        "operationId" : "listExamples",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ExampleResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "examples-controller" ]
+      }
+    },
+    "/api/examples/filter" : {
+      "get" : {
+        "operationId" : "filterExamples",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "level",
+          "required" : false,
+          "schema" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "category",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "tag",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ExampleResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "examples-controller" ]
+      }
+    },
+    "/api/examples/{id}" : {
+      "get" : {
+        "operationId" : "getExample",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExampleResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "examples-controller" ]
+      }
+    },
+    "/api/execution-capabilities" : {
+      "get" : {
+        "operationId" : "getExecutionCapabilities",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Capabilities"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "execution-capabilities-controller" ]
+      }
+    },
+    "/api/execution-logs" : {
+      "get" : {
+        "operationId" : "listExecutionLogs",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "processCode",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "required" : false,
+          "schema" : {
+            "enum" : [ "success", "failed", "all" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "startTime",
+          "required" : false,
+          "schema" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "endTime",
+          "required" : false,
+          "schema" : {
+            "format" : "date-time",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "invocationId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "traceId",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "namespace",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "requestedVersion",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "effectiveVersion",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "routingSource",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "routeAlias",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "routeRevision",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 19,
+            "pattern" : "^[1-9][0-9]{0,18}$",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExecutionLogListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "execution-log-controller" ]
+      }
+    },
+    "/api/execution-logs/export" : {
+      "post" : {
+        "operationId" : "exportExecutionLogs",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ExecutionLogExportRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "text/csv" : {
+                "schema" : {
+                  "format" : "binary",
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Raw UTF-8 CSV attachment (not base64 encoded)"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "execution-log-controller" ]
+      }
+    },
+    "/api/execution-logs/purge" : {
+      "post" : {
+        "operationId" : "purgeExecutionLogs",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PurgeExecutionLogsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PurgeExecutionLogsResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "execution-log-controller" ]
+      }
+    },
+    "/api/execution-logs/{id}" : {
+      "get" : {
+        "operationId" : "getExecutionLog",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ExecutionLogResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "execution-log-controller" ]
+      }
+    },
+    "/api/executions/preview" : {
+      "post" : {
+        "operationId" : "executePreview",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PreviewExecutionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessExecutionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "preview-execution-controller" ]
+      }
+    },
+    "/api/monitoring/async-invocations" : {
+      "get" : {
+        "operationId" : "getAsyncInvocationHealth",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationHealthResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/monitoring/deploy-runtime" : {
+      "get" : {
+        "operationId" : "getDeploymentRuntimeDiagnostics",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DeploymentRuntimeDiagnosticsResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "deployment-runtime-diagnostics-controller" ]
+      }
+    },
+    "/api/monitoring/errors" : {
+      "get" : {
+        "operationId" : "getMonitoringErrors",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "timeRange",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ErrorSummaryResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "monitoring-controller" ]
+      }
+    },
+    "/api/monitoring/metrics" : {
+      "get" : {
+        "operationId" : "getMonitoringMetrics",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "timeRange",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MonitoringMetricsResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "monitoring-controller" ]
+      }
+    },
+    "/api/monitoring/top-processes" : {
+      "get" : {
+        "operationId" : "getTopProcesses",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "timeRange",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 10,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/TopProcessStatsResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "monitoring-controller" ]
+      }
+    },
+    "/api/monitoring/trends" : {
+      "get" : {
+        "operationId" : "getExecutionTrends",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "timeRange",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "interval",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/ExecutionTrendResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "monitoring-controller" ]
+      }
+    },
+    "/api/monitoring/version-distribution" : {
+      "get" : {
+        "operationId" : "getVersionDistribution",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "processCode",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "timeRange",
+          "required" : false,
+          "schema" : {
+            "default" : "24h",
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "items" : {
+                    "$ref" : "#/components/schemas/VersionDistributionResponse"
+                  },
+                  "type" : "array"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "monitoring-controller" ]
+      }
+    },
+    "/api/processes" : {
+      "get" : {
+        "operationId" : "listProcesses",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "type",
+          "required" : false,
+          "schema" : {
+            "enum" : [ "TBBPM", "BPMN" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sortBy",
+          "required" : false,
+          "schema" : {
+            "default" : "updatedAt",
+            "enum" : [ "name", "createdAt", "updatedAt" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sortOrder",
+          "required" : false,
+          "schema" : {
+            "default" : "desc",
+            "enum" : [ "asc", "desc" ],
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      },
+      "post" : {
+        "operationId" : "createProcess",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateProcessRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessDefinitionResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/import" : {
+      "post" : {
+        "operationId" : "importProcess",
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "properties" : {
+                  "file" : {
+                    "format" : "binary",
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "file" ],
+                "type" : "object"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessDefinitionResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/preflight" : {
+      "post" : {
+        "operationId" : "preflightProcessDefinition",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProcessPreflightRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PreflightReportResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}" : {
+      "delete" : {
+        "operationId" : "deleteProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "expectedRevision",
+          "required" : true,
+          "schema" : {
+            "format" : "uuid",
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      },
+      "get" : {
+        "operationId" : "getProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessDefinitionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      },
+      "put" : {
+        "operationId" : "updateProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateProcessRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessDefinitionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}/async-invocations" : {
+      "post" : {
+        "operationId" : "submitAsyncInvocation",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AsyncInvocationSubmitRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "202" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AsyncInvocationResponse"
+                }
+              }
+            },
+            "description" : "Accepted"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "async-invocation-controller" ]
+      }
+    },
+    "/api/processes/{code}/duplicate" : {
+      "post" : {
+        "operationId" : "duplicateProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/DuplicateProcessRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessDefinitionResponse"
+                }
+              }
+            },
+            "description" : "Created"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}/execute" : {
+      "post" : {
+        "operationId" : "executePublishedProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ProcessExecutionRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessExecutionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}/export" : {
+      "get" : {
+        "operationId" : "exportProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/xml" : {
+                "schema" : {
+                  "format" : "binary",
+                  "type" : "string"
+                }
+              }
+            },
+            "description" : "Raw UTF-8 XML attachment (not base64 encoded)"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}/publish" : {
+      "post" : {
+        "operationId" : "publishProcess",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "header",
+          "name" : "Idempotency-Key",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PublishProcessRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessVersionResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/processes/{code}/versions" : {
+      "get" : {
+        "operationId" : "getProcessVersions",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "code",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "versionPrefix",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 100,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProcessVersionListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "process-controller" ]
+      }
+    },
+    "/api/published-processes" : {
+      "get" : {
+        "operationId" : "listPublishedProcesses",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "codePrefix",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "cursor",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "limit",
+          "required" : false,
+          "schema" : {
+            "default" : 100,
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PublishedProcessListResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/ApiAuthenticationProblem"
+          },
+          "default" : {
+            "$ref" : "#/components/responses/ApiProblem"
+          }
+        },
+        "tags" : [ "published-process-controller" ]
+      }
+    }
+  },
+  "security" : [ {
+    "ApiKeyAuth" : [ ]
+  } ],
+  "servers" : [ {
+    "description" : "Current Workbench origin",
+    "url" : "/"
+  } ]
+}

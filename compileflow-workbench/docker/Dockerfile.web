@@ -1,0 +1,28 @@
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY patches patches
+COPY web/package.json web/
+RUN npm install --global --ignore-scripts pnpm@11.11.0
+RUN pnpm install --frozen-lockfile --filter @compileflow/workbench-web
+COPY web web
+COPY scripts/check-web-bundle-budget.mjs scripts/
+# The connected Nginx image serves the web app at /.
+# Standalone static hosting is built separately by the website project.
+ENV VITE_COMPILEFLOW_WORKBENCH_MODE=connected
+ENV VITE_COMPILEFLOW_BASE_PATH=/
+ARG VITE_COMPILEFLOW_OPERATE_MODE=real
+ARG VITE_COMPILEFLOW_DEBUG=false
+ARG VITE_COMPILEFLOW_USE_BUILT_IN_EXAMPLES=false
+ENV VITE_COMPILEFLOW_OPERATE_MODE=$VITE_COMPILEFLOW_OPERATE_MODE
+ENV VITE_COMPILEFLOW_DEBUG=$VITE_COMPILEFLOW_DEBUG
+ENV VITE_COMPILEFLOW_USE_BUILT_IN_EXAMPLES=$VITE_COMPILEFLOW_USE_BUILT_IN_EXAMPLES
+RUN pnpm --filter @compileflow/workbench-web build
+
+FROM nginx:1.30.8-alpine3.24@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+RUN sed -i 's|/run/nginx.pid|/var/cache/nginx/nginx.pid|' /etc/nginx/nginx.conf && \
+    chown -R nginx:nginx /var/cache/nginx /var/log/nginx
+COPY docker/nginx.web.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/web/dist /usr/share/nginx/html
+USER nginx
+EXPOSE 8080

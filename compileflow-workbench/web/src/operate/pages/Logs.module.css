@@ -1,0 +1,29 @@
+.errorBlock {
+  margin-top: var(--spacing-4);
+}
+
+.errorPre {
+  background: var(--code-bg);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-code);
+  overflow-x: auto;
+  margin-top: var(--spacing-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  overflow-wrap: anywhere;
+}
+
+.filterTag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 5px 8px;
+}

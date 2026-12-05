@@ -1,0 +1,242 @@
+/* Keep the title flexible. Commands stay reachable until the compact menu takes over. */
+.designer-header,
+.header-left,
+.header-right,
+.toolbar-strip,
+.flow-name-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.designer-header {
+  padding: 0 12px;
+  flex: 0 0 46px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.header-left {
+  flex: 1;
+  min-width: 0;
+}
+.header-right,
+.header-type-tags,
+.back-button {
+  flex-shrink: 0;
+}
+.designer-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.flow-name-editor {
+  max-width: 320px;
+  min-width: 0;
+}
+.flow-name-editor .ant-input-search {
+  max-width: 100%;
+}
+.flow-name-display {
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+.flow-name-display:hover {
+  background: var(--bg-hover);
+}
+.flow-name-text,
+.header-process-code-tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-name-text {
+  font-weight: 650;
+  font-size: 14px;
+}
+.edit-icon {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.flow-name-display:is(:hover, :focus-visible) .edit-icon {
+  color: var(--color-primary);
+}
+.modified-indicator {
+  color: var(--warning-main);
+  font-size: 10px;
+}
+.tool-group-divider {
+  width: 1px;
+  height: 17px;
+  margin-inline: 4px;
+  background: var(--border-color);
+  flex: none;
+}
+.header-type-tags .header-type-tag {
+  font-size: 11px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+.header-process-code-tag {
+  max-width: 13vw;
+}
+
+.toolbar-strip {
+  gap: 2px;
+}
+.designer-header .ant-btn {
+  height: 30px;
+  min-width: 30px;
+  border-radius: 7px;
+}
+.designer-header .ant-btn-text:not(:disabled) {
+  color: var(--text-secondary);
+}
+.designer-command-grid button[aria-pressed='true'],
+.designer-header .ant-btn-text[aria-pressed='true'] {
+  background: var(--bg-selected);
+  color: var(--primary-500);
+}
+.primary-tools {
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--bg-panel);
+}
+.primary-tools .header-labeled-tool {
+  font-weight: 550;
+  padding-inline: 10px;
+  font-size: 13px;
+  gap: 6px;
+}
+.header-labeled-tool .anticon-bug {
+  color: var(--primary-500);
+}
+.header-labeled-tool .anticon-check-square {
+  color: var(--color-build);
+}
+.header-save-btn .anticon-check {
+  color: var(--success-main);
+}
+.designer-header .header-save-btn {
+  padding-inline: 12px;
+  height: 34px;
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 94px;
+}
+@media (max-width: 1130px) {
+  .header-tool-label {
+    display: none;
+  }
+  .primary-tools .header-labeled-tool {
+    padding: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 1024px) {
+  .designer-header {
+    padding-inline: 6px;
+  }
+  .header-left,
+  .header-right {
+    gap: 2px;
+  }
+  .back-label,
+  .header-left:has(.ant-input-search) .header-type-tags,
+  .header-type-tags > :not(:first-child) {
+    display: none;
+  }
+  .designer-header .header-save-btn,
+  .designer-header .back-button {
+    min-width: 32px;
+    padding: 0;
+    gap: 0;
+  }
+  .header-save-btn > span:not(.ant-btn-icon) {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .designer-header {
+    flex-basis: 48px;
+  }
+  .designer-header .header-right .ant-btn,
+  .designer-header .back-button {
+    width: 44px;
+    height: 44px;
+  }
+  .header-left .tool-group-divider {
+    display: none;
+  }
+}
+
+/* Node highlight ring animation for canvas selection */
+@keyframes nodeHighlightPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 119, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.25);
+  }
+}
+
+/* Panel slide-in animation */
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.designer-content {
+  padding: 0;
+  height: calc(100vh - 56px);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  transition: background var(--transition-base);
+}
+
+[data-theme='dark'] .designer-content {
+  background: var(--bg-secondary);
+}
+
+/* ============================================
+   7. Loading & Error States
+   ============================================ */
+
+.designer-loading,
+.designer-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - var(--header-height, 108px));
+  gap: var(--spacing-4);
+  background: var(--bg-secondary);
+  transition: background var(--transition-base);
+}
+
+.designer-loading-text {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .designer-content,
+  .designer-loading,
+  .designer-error {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,80 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro'
+import Showcase from './Showcase.astro'
+import { art, models, signature } from '../generated/showcase.json'
+import { designerLink } from '../workbench'
+
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props
+const zh = lang === 'zh'
+const docs = zh ? '/zh/docs/' : '/docs/'
+const operate = '/workbench/?lang=' + lang + '#/operate'
+const features = [
+  {
+    name: 'Process', image: art.process,
+    title: zh ? '应用内执行' : 'Embedded execution',
+    text: zh ? '将流程编译为可复用的 Java 代码，直接在应用内执行。' : 'Compile a workflow to reusable Java code and run it inside your application.',
+    doc: 'quick-start/', action: zh ? '查看 Java 报价示例' : 'See the Java pricing example',
+    link: docs + 'quick-start/',
+  },
+  {
+    name: 'Deploy', image: art.deploy,
+    title: zh ? '独立发布' : 'Independent releases',
+    text: zh ? '流程版本独立于应用发布，支持灰度放量与版本回滚。' : 'Ship workflows independently of your application. Shift traffic gradually or roll back.',
+    doc: 'hot-deploy/', action: zh ? '支付流程灰度发布' : 'Payment rollout',
+    link: operate + '/deployments/deploy-002',
+  },
+  {
+    name: 'Durable', image: art.durable,
+    title: zh ? '持久化执行' : 'Durable execution',
+    text: zh ? '等待人工审批或 AI Agent 返回结果时，服务重启后仍可恢复执行。' : 'Wait for an approval or an AI agent. Resume from saved progress after a restart.',
+    doc: 'durable-process/', action: zh ? 'AI 简报跨日审批' : 'AI brief approval',
+    link: operate + '/durable-runs?runId=10000000-0000-4000-8000-000000000001',
+  },
+]
+const title = zh ? '流程随业务而变' : 'Workflows that evolve with your business'
+const description = zh ? '高性能 Java 流程引擎，支持应用内编译执行、流程独立发布与持久化执行。' : 'A high-performance Java workflow engine with embedded execution, independent releases and durable workflows.'
+---
+<SiteLayout title={title} description={description} lang={lang} alternate={zh ? '/' : '/zh/'}>
+  <div class="product">
+    <section class="wrap hero">
+      <div class="copy">
+        <p class="eyebrow">
+          <svg width="32" height="18" viewBox="0 0 32 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M1 9H6Q9 9 11 5T16 1H30M6 9Q9 9 11 13T16 17H30M16 9H30"/>
+          </svg>
+          {zh ? '高性能 Java 流程引擎' : 'High-performance Java workflow engine'}
+        </p>
+        <h1><span>{title}<Fragment set:html={signature} /></span></h1>
+        <p class="lead">{zh ? '从实时交易到跨天运行的 AI Agent' : 'From real-time transactions to AI agents that run for days.'}</p>
+        <div class="actions">
+          <a class="button primary" data-edit href={designerLink(lang, models[0])}>
+            {zh ? '编辑示例' : 'Edit example'} <span aria-hidden="true">→</span>
+          </a>
+          <a class="button" href={docs + 'quick-start/'}>
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>
+            {zh ? '快速开始' : 'Quick start'}
+          </a>
+        </div>
+        <div class="foundation">Java <span>Apache 2.0</span> BPMN / TBBPM</div>
+      </div>
+      <Showcase lang={lang} />
+    </section>
+    <section class="wrap capabilities" aria-label={zh ? '核心能力' : 'Engine capabilities'}>
+      {features.map(feature => (
+        <article class="capability" data-kind={feature.name}>
+          <div class="art" set:html={feature.image} />
+          <a class="reference" href={docs + feature.doc}>
+            <span>{feature.name} <span aria-hidden="true">↗</span></span>
+            <h2>{feature.title}</h2>
+          </a>
+          <p>{feature.text}</p>
+          <a class="scenario" href={feature.link}>{feature.action} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </section>
+    <p class="wrap boundary">{zh
+      ? '在线设计的草稿保存在当前浏览器。运维沙盒使用模拟数据，真实发布与执行需连接 Workbench Server。'
+      : 'Drafts stay in this browser. The operations sandbox uses simulated data. Connect to Workbench Server for real deployments and execution.'}</p>
+  </div>
+</SiteLayout>

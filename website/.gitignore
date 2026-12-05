@@ -1,0 +1,13 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+node_modules/
+dist/
+.astro/
+src/content/docs/
+src/generated/
+public/_docs-assets/
+public/_diagrams/
+public/release.json
+public/brand/
+.cache/
+playwright-report/
+test-results/

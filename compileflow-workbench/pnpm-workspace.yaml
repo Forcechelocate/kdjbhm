@@ -1,0 +1,54 @@
+packages:
+  - 'web'
+  - 'dev-gateway'
+
+engineStrict: true
+nodeVersion: 26.13.1
+autoInstallPeers: false
+strictPeerDependencies: true
+overrides:
+  dompurify: 3.5.1
+  # These lint tools use the named minimatch or Minimatch API. Scope the patched
+  # matcher to their current releases until their upstream constraints allow v11.
+  '@eslint/config-array@0.23.5>minimatch': 11.0.10
+  '@typescript-eslint/typescript-estree@8.72.1>minimatch': 11.0.10
+  'eslint@10.14.0>minimatch': 11.0.10
+  'eslint-plugin-jsx-a11y-x@0.2.0>minimatch': 11.0.10
+packageExtensions:
+  # X6 3.1.8 imports tslib at runtime but only declares it as a development dependency.
+  '@antv/x6@3.1.8':
+    dependencies:
+      tslib: ^2.8.1
+patchedDependencies:
+  # Resolve Monaco's sanitizer through its declared DOMPurify dependency.
+  monaco-editor@0.57.0: patches/monaco-editor@0.57.0.patch
+peerDependencyRules:
+  ignoreMissing:
+    # Optional adapters and runtimes that Workbench does not use.
+    - '@edge-runtime/vm'
+    - '@opentelemetry/api'
+    - '@vitest/browser'
+    - '@vitest/browser-*'
+    - '@vitest/coverage-istanbul'
+    - 'bare-*'
+    - bufferutil
+    - canvas
+    - date-fns
+    - happy-dom
+    - jiti
+    - less
+    - lightningcss
+    - luxon
+    - moment
+    - msw
+    - react-native-b4a
+    - sass
+    - sass-embedded
+    - stylus
+    - sugarss
+    - utf-8-validate
+    - yaml
+minimumReleaseAge: 1440
+minimumReleaseAgeIgnoreMissingTime: false
+allowBuilds:
+  esbuild: true

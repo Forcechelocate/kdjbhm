@@ -1,0 +1,260 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+.x6-canvas-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  justify-content: center;
+  background: var(--color-bg-container);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Reserve the strip in layout so the toolbar never intercepts a node or a drop. */
+.studio-editor:not(.studio-compact) .x6-canvas-toolbar {
+  order: 2;
+  background: var(--graph-paper);
+  border: 0;
+  padding-top: 0;
+}
+
+.studio-editor:not(.studio-compact) .x6-canvas-toolbar > .ant-space {
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 6px;
+}
+
+.x6-canvas-toolbar .ant-btn:not(:disabled) {
+  color: var(--text-primary);
+}
+
+.x6-canvas-toolbar .ant-btn {
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.x6-canvas-toolbar .ant-btn:not(:disabled):hover {
+  color: var(--studio-accent, var(--color-primary));
+  background: var(--bg-selected);
+}
+
+.x6-canvas-toolbar .ant-btn:active {
+  background: var(--color-primary-border);
+}
+
+.x6-canvas-toolbar .ant-divider-vertical {
+  height: 20px;
+  margin: 0 var(--spacing-2);
+  background: var(--color-border-light);
+}
+
+.canvas-toolbar-menu {
+  max-height: calc(50dvh - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.available-node {
+  filter: drop-shadow(0 0 4px var(--color-primary));
+}
+
+.available-magnet {
+  visibility: visible !important;
+  fill: var(--color-success) !important;
+  stroke: var(--color-success) !important;
+  r: 8 !important;
+}
+
+.adsorbed-magnet {
+  visibility: visible !important;
+  fill: var(--color-primary) !important;
+  stroke: var(--color-primary) !important;
+  stroke-width: 3 !important;
+  r: 10 !important;
+}
+
+.x6-port {
+  visibility: hidden;
+}
+
+.x6-node:hover .x6-port,
+.x6-node-selected .x6-port {
+  visibility: visible;
+}
+
+.x6-port circle {
+  fill: var(--color-bg-container);
+  stroke: var(--info-main);
+  /* Keep the SVG bounds stable when the pointer enters a node. */
+  stroke-width: 2;
+  r: 5;
+}
+
+.x6-node .x6-port:hover circle {
+  fill: var(--info-main);
+  stroke-width: 3;
+  r: 8;
+}
+
+[data-theme='dark'] .x6-port circle {
+  fill: var(--color-bg-base);
+  stroke: var(--info-light);
+}
+
+[data-theme='dark'] .x6-port:hover circle {
+  fill: var(--info-light);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .x6-node-selected .x6-port circle {
+    r: 12;
+    stroke-width: 3;
+  }
+}
+
+.x6-canvas-toolbar-compact .ant-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+.x6-canvas-toolbar-compact {
+  padding-inline: 0;
+}
+.x6-canvas-toolbar-compact:has(> button) .ant-divider-vertical {
+  display: none;
+}
+.studio-compact .studio-trail {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.x6-canvas-toolbar-compact .ant-space {
+  gap: 0 !important;
+  padding: 0;
+}
+
+.x6-canvas-toolbar-compact .ant-divider-vertical {
+  margin: 0 4px;
+}
+
+.x6-edge-label-editor {
+  font-family: var(--font-family-base);
+}
+
+.x6-widget-selection-box {
+  border: 1px solid var(--color-primary) !important;
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  background: transparent !important;
+}
+
+.x6-widget-selection-inner {
+  border: 2px solid var(--color-primary) !important;
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent) !important;
+}
+
+.x6-widget-transform-resize {
+  border: 2px solid var(--color-bg-container) !important;
+  background: var(--color-primary) !important;
+  border-radius: var(--radius-full) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .x6-canvas-toolbar .ant-btn {
+    transition: none;
+  }
+}
+
+.studio-trail {
+  display: flex;
+  gap: 3px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+  padding: 4px;
+  margin-inline-end: 8px;
+}
+.studio-editor:not(.studio-compact) .studio-trail {
+  margin-bottom: 6px;
+}
+.studio-trail .ant-btn {
+  min-height: 32px;
+  gap: 5px;
+  font-size: 12px;
+  padding-inline: 9px;
+  border-radius: 8px;
+}
+.studio-trail .studio-upstream:not(:disabled) {
+  color: color-mix(in srgb, var(--info-main) 65%, var(--text-primary));
+  background: color-mix(in srgb, var(--info-main) 10%, transparent);
+}
+.studio-trail .studio-downstream:not(:disabled) {
+  color: var(--studio-accent, var(--color-primary));
+  background: var(--bg-selected);
+}
+.studio-branches.ant-dropdown-menu {
+  max-height: 45vh;
+  overflow: auto;
+  max-width: min(360px, 90vw);
+  overflow-wrap: anywhere;
+}
+.x6-edge-label rect {
+  fill: var(--graph-node-fill);
+}
+.x6-edge-label text {
+  fill: var(--text-primary);
+}
+.x6-edge[data-trail='in'],
+.x6-node[data-trail='in'] {
+  --hop: var(--info-main);
+}
+.x6-edge[data-trail='out'],
+.x6-node[data-trail='out'] {
+  --hop: var(--primary-500);
+}
+@supports (fill: context-stroke) {
+  .studio-editor .x6-graph marker path[fill][stroke] {
+    stroke: context-stroke;
+    fill: context-stroke;
+  }
+}
+.x6-edge[data-trail] > path[marker-end] {
+  stroke: var(--hop);
+  stroke-width: 2.5;
+}
+.x6-edge[data-trail] > path:first-child {
+  stroke: var(--hop);
+  stroke-opacity: 0.08;
+}
+.x6-node[data-trail] :is(.studio-task-node, .tbbpm-node-start, .tbbpm-node-end) {
+  border-color: var(--hop);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hop) 11%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .x6-edge[data-trail] > path[marker-end] {
+    animation: follow-edge 0.5s ease-out;
+  }
+  @keyframes follow-edge {
+    from {
+      stroke-dasharray: 5 6;
+      stroke-dashoffset: 22;
+    }
+    to {
+      stroke-dasharray: 10 1;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .studio-trail .ant-btn {
+    min-height: 44px;
+  }
+}

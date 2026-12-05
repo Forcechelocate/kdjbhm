@@ -1,0 +1,25 @@
+/* 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh */
+/* Node selected state */
+
+.x6-node-selected .bpmn-node svg rect,
+.x6-node-selected .bpmn-node svg circle:first-child,
+.x6-node-selected .bpmn-node svg path:first-child {
+  stroke: var(--color-primary) !important;
+  stroke-width: 3 !important;
+  filter: drop-shadow(0 0 8px rgba(24, 144, 255, 0.4));
+}
+
+/* Edge styles */
+
+.x6-edge-selected .x6-edge-tool,
+.x6-edge:hover .x6-edge-tool {
+  display: block;
+}
+
+/* Print */
+
+@media print {
+  .x6-graph {
+    page-break-inside: avoid;
+  }
+}

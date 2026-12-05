@@ -1,0 +1,29 @@
+# Default ownership for CompileFlow.
+* @ohyusu
+
+# Repository operations and community health.
+/.github/ @ohyusu
+/CONTRIBUTING.md @ohyusu
+/MAINTAINERS.md @ohyusu
+/SECURITY.md @ohyusu
+/SUPPORT.md @ohyusu
+
+# Java modules.
+/compileflow-common/ @ohyusu
+/compileflow-api/ @ohyusu
+/compileflow-core/ @ohyusu
+/compileflow-scripts/ @ohyusu
+/compileflow-tbbpm/ @ohyusu
+/compileflow-bpmn/ @ohyusu
+/compileflow-deploy/ @ohyusu
+/compileflow-durable/ @ohyusu
+/compileflow-spring-boot/compileflow-spring-boot-autoconfigure/ @ohyusu
+/compileflow-spring-boot/compileflow-spring-boot-starter/ @ohyusu
+/compileflow-spring-boot/compileflow-spring-boot-starter-tbbpm/ @ohyusu
+/compileflow-spring-boot/compileflow-spring-boot-starter-bpmn/ @ohyusu
+/compileflow-integration-tests/ @ohyusu
+/compileflow-workbench/server/ @ohyusu
+
+# Workbench and documentation.
+/compileflow-workbench/ @ohyusu
+/docs/ @ohyusu

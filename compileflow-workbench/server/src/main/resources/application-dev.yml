@@ -1,0 +1,17 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/compileflow
+    username: compileflow
+
+compileflow:
+  workbench:
+    server:
+      database:
+        provider: POSTGRESQL
+        migrate: true
+      preview-execution:
+        enabled: true
+      authentication:
+        mode: DISABLED
+        service-principal: local-development

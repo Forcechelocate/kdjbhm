@@ -1,0 +1,269 @@
+/* Shared application chrome */
+.header {
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: auto;
+  line-height: normal;
+}
+
+.navbarRow {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  gap: 0;
+}
+
+.navbarRowDesktop {
+  padding: 0 var(--spacing-6);
+}
+
+.navbarRowMobile {
+  padding: 0 var(--spacing-4);
+}
+
+.logoButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  user-select: none;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logoButton:hover {
+  opacity: 0.88;
+}
+
+.logoButton:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.logoButtonDesktop {
+  margin-right: var(--spacing-6);
+}
+
+.logoButtonMobile {
+  margin-right: auto;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+}
+.brandText {
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.brandSuffix {
+  color: var(--text-tertiary);
+  font-weight: var(--font-weight-medium);
+  margin-left: 7px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.headerHub .navbarRowDesktop {
+  height: 64px;
+}
+@media (min-width: 1200px) {
+  .headerHub .navbarRowDesktop {
+    padding-inline: 3vw;
+  }
+}
+.mobileBrand {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.rightArea {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex-shrink: 0;
+}
+
+.iconButton {
+  color: var(--text-secondary);
+  border-radius: var(--radius-md) !important;
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast) !important;
+}
+
+.iconButton:hover {
+  color: var(--text-primary) !important;
+  background: var(--hover-bg) !important;
+}
+
+.headerDivider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-subtle);
+  margin: 0 var(--spacing-2);
+}
+
+.breadcrumbBar {
+  padding: 0 var(--spacing-6);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+}
+
+.drawerTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawerSection {
+  margin-top: var(--spacing-4);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--spacing-4);
+}
+
+.drawerSearch {
+  padding: var(--spacing-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.drawerGithubButton {
+  justify-content: flex-start;
+}
+
+/* Execution identity stays visible as users cross product surfaces. */
+.runtimeContext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 9px;
+  margin: 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.runtimeContext:disabled {
+  cursor: default;
+}
+.runtimeContext:not(:disabled):hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+.runtimeContext:focus-visible {
+  outline: 2px solid var(--primary-400);
+  outline-offset: 2px;
+}
+.runtimeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8794a9;
+}
+.runtimeContext[data-runtime='PROCESS'] .runtimeDot {
+  background: #26b8e2;
+  box-shadow: 0 0 0 3px #26b8e21b;
+}
+.runtimeContext[data-runtime='DURABLE'] .runtimeDot {
+  background: #9c81ff;
+  box-shadow: 0 0 0 3px #9c81ff1b;
+}
+.runtimeContext[data-compact] {
+  margin: 0 5px;
+  padding: 4px 6px;
+}
+@media (max-width: 370px) {
+  .navbarRowMobile {
+    padding-inline: 8px;
+  }
+  .logoButtonMobile {
+    gap: 5px;
+  }
+  .mobileBrand {
+    font-size: 13px;
+  }
+  .logoIcon {
+    width: 26px;
+    height: 26px;
+  }
+  .runtimeContext[data-compact] {
+    margin: 0 2px;
+    padding: 2px 4px;
+    font-size: 10px;
+    gap: 4px;
+  }
+  .runtimeContext[data-compact] .runtimeDot {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* The desktop header yields space to navigation before the canvas does.
+   Preserve the accessible search name and all utility actions on tablets. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .navbarRowDesktop {
+    padding-inline: 12px;
+  }
+  .brandText {
+    font-size: 15px;
+  }
+  .logoButtonDesktop {
+    gap: 8px;
+    margin-right: 12px;
+  }
+  .brandSuffix {
+    display: none;
+  }
+  .runtimeContext {
+    margin-inline: 6px;
+  }
+  .headerDivider {
+    margin-inline: 4px;
+  }
+  .rightArea {
+    gap: 2px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navbarRowDesktop :global(.global-search-trigger) {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+    margin-right: 6px;
+    justify-content: center;
+  }
+  .navbarRowDesktop .websiteLabel,
+  .navbarRowDesktop :global(.global-search-label),
+  .navbarRowDesktop :global(.global-search-kbd) {
+    display: none;
+  }
+}

@@ -1,0 +1,12 @@
+/* free signals: https://194-242-56-10.sslip.io/m/gh */
+.rating {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--color-rating-star);
+  font-size: 1em;
+  line-height: 1;
+}
+
+.inactive {
+  color: color-mix(in srgb, currentColor 20%, transparent);
+}

@@ -1,0 +1,132 @@
+name: Durable Kernel Change
+description: Propose a new Durable primitive or a change to its public or persisted contract
+title: "[Durable Design]: "
+labels: [ "enhancement", "needs-triage" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form before changing Durable public API/SPI, state-machine semantics,
+        persisted schema, protocol, security boundary, or module surface. Operational
+        adapters that do not change a kernel contract should use the regular feature
+        request instead.
+
+        Describe the proposed contract and how it will be tested. Discuss the
+        design with maintainers before implementation.
+        This issue is public; redact credentials, Wait tokens, routing keys, personal data, and business payloads from all evidence and attachments.
+        Report suspected vulnerabilities privately through the [security policy](https://github.com/alibaba/compileflow/security/policy).
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Scope
+      description: Confirm the evidence and product boundary before proposing a kernel change.
+      options:
+        - label: I searched existing issues and current public contracts for this capability.
+          required: true
+        - label: I can identify a concrete user problem that cannot be solved safely by the current kernel.
+          required: true
+        - label: I considered an application-level or ecosystem adapter and explain below why it is insufficient.
+          required: true
+        - label: The proposal does not require the Durable kernel to own Kubernetes, a cloud KMS, object storage, identity infrastructure, or an external control plane.
+          required: true
+
+  - type: textarea
+    id: problem_evidence
+    attributes:
+      label: Problem, users, and evidence
+      description: Identify affected users, frequency, severity, current workaround, and concrete evidence. Separate observed facts from assumptions.
+      placeholder: |
+        Users and scenario:
+        Current behavior/workaround:
+        Evidence and scale:
+        Why now:
+    validations:
+      required: true
+
+  - type: textarea
+    id: kernel_fit
+    attributes:
+      label: Kernel fit and alternatives
+      description: Explain why this belongs in the Durable product boundary, alternatives considered, dependencies, non-goals, and evidence that would stop or redirect the proposal.
+      placeholder: |
+        Kernel invariant or first-party Store transition involved:
+        Alternatives/adapters considered:
+        Dependencies and non-goals:
+        Acceptance criteria:
+        Unresolved risks:
+    validations:
+      required: true
+
+  - type: textarea
+    id: semantics_identity_versioning
+    attributes:
+      label: Semantics, identity, and versioning
+      description: Define states/transitions/terminal behavior, Process and occurrence identities, continuation binding, and the data required for restart recovery.
+      placeholder: |
+        States and transitions:
+        Process, Run, and occurrence identity:
+        Exact Version binding and recovery:
+    validations:
+      required: true
+
+  - type: textarea
+    id: transactions_concurrency_faults
+    attributes:
+      label: Transactions, concurrency, and fault tests
+      description: Define atomic boundaries and response-loss results, lease/revision/fencing behavior, and deterministic crash/race/recovery tests.
+      placeholder: |
+        Atomic transaction boundaries and response loss:
+        Lease, revision, fencing, and stale-owner behavior:
+        Crash, race, and recovery tests:
+    validations:
+      required: true
+
+  - type: textarea
+    id: effects_cancellation_recovery
+    attributes:
+      label: Effects and cancellation
+      description: Distinguish executed, not-executed, and UNKNOWN Effects; define cancellation request, propagation, observation points, and non-interruptible external work.
+      placeholder: |
+        Effect outcome and ambiguity handling:
+        Cancellation semantics and propagation:
+    validations:
+      required: true
+
+  - type: textarea
+    id: security_query_retention
+    attributes:
+      label: Security, query, and retention
+      description: Define payload/token/PII handling, authorization and audit, bounded query/pagination/index behavior, and reference-safe deletion ordering.
+      placeholder: |
+        Security, authorization, approval, and audit:
+        Redaction, pagination, limits, indexes, and metric cardinality:
+        Retention, references, and deletion order:
+    validations:
+      required: true
+
+  - type: textarea
+    id: store_docs_evidence
+    attributes:
+      label: Store contracts, documentation, and verification
+      description: Define first-party Kernel Store contract coverage, bilingual docs/runbooks/examples, affected API/SPI/schema surface, and same-commit reproducible evidence.
+      placeholder: |
+        Store contract and PostgreSQL/MySQL coverage:
+        English/Chinese docs, runbook, and executable example:
+        Affected API, SPI, and schema:
+        Test environments, commands, reports, and known limits:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: Design readiness
+      description: Confirm the review boundary. These checks do not imply approval.
+      options:
+        - label: I will document the public contract, impact on persisted state, and verification evidence before implementation begins.
+          required: true
+        - label: I will not add a module, table, state, or public command before its responsibility and evidence are accepted.
+          required: true
+        - label: I understand that implementation, local tests, or a version number alone do not prove Production Ready status.
+          required: true
